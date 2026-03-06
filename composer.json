@@ -1,0 +1,15 @@
+{
+    "name": "ryan.oliveira/list",
+    "autoload": {
+        "psr-4": {
+            "App\\": "app/"
+        }
+    },
+    "authors": [
+        {
+            "name": "ryan",
+            "email": "ryan.oliveira@salvador.ba.gov.br"
+        }
+    ],
+    "require": {}
+}
