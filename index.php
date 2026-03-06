@@ -13,11 +13,14 @@ switch ($action) {
     case 'concluir':
         $controller->concluir();
         break;
+    case 'atualizar':
+        $controller->atualizar();
+        break;
     case 'deletar':
         $controller->deletar();
         break;
+
     default:
         $controller->listar();
         break;
 }
-?>

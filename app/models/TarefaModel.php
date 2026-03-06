@@ -35,4 +35,10 @@ class TarefaModel
         mysqli_stmt_bind_param($stmt, "i", $id);
         mysqli_stmt_execute($stmt);
     }
+    public function atualizar($id, $descricao)
+    {
+        $stmt = mysqli_prepare($this->conexao, "UPDATE tarefas SET descricao = ? WHERE id = ?");
+        mysqli_stmt_bind_param($stmt, "si", $descricao, $id);
+        mysqli_stmt_execute($stmt);
+    }
 }

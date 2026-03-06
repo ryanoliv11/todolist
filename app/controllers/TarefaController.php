@@ -48,4 +48,19 @@ class TarefaController
         header("Location: index.php");
         exit;
     }
+
+    public function atualizar()
+    {
+          $descricao = $_POST['descricao'];
+          $id = $_GET['id'];
+
+        if (empty($descricao)) {
+            header("Location: index.php");
+            exit;
+        }
+        $this->model->atualizar($id, $descricao);
+        header("Location: index.php");
+        exit;
+
+    }
 }
