@@ -22,8 +22,7 @@
                     <?php if ($tarefa['concluida']) echo 'checked'; ?>
                     onclick="window.location='index.php?action=concluir&id=<?php echo $tarefa['id']; ?>'">
                 <?php echo $tarefa['descricao']; ?>
-                <button onclick="document.getElementById('editar-<?php echo $tarefa['id']; ?>').style.display='block'">✏</button>
-                <a href="index.php?action=deletar&id=<?php echo $tarefa['id']; ?>">✖</a>
+                <button class="btn-editar" onclick="document.getElementById('editar-<?php echo $tarefa['id']; ?>').style.display='block'">editar</button> <a href="index.php?action=deletar&id=<?php echo $tarefa['id']; ?>">✖</a>
 
                 <form id="editar-<?php echo $tarefa['id']; ?>" style="display:none" action="index.php?action=atualizar&id=<?php echo $tarefa['id']; ?>" method="POST">
                     <input type="text" name="descricao" value="<?php echo $tarefa['descricao']; ?>">

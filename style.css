@@ -26,7 +26,7 @@ input[type="text"] {
     padding: 10px 15px;
 }
 
-button {
+form button {
     background-color: #3b82f6;
     color: white;
     border: none;
@@ -36,7 +36,7 @@ button {
     font-size: 15px;
 }
 
-button:hover {
+form button:hover {
     background-color: #2563eb;
 }
 
@@ -51,12 +51,17 @@ li.concluida {
     color: #aaa;
 }
 
-li button {
+.btn-editar {
     background: none;
     border: none;
     cursor: pointer;
-    font-size: 10px;
-    padding: 0 2px;
+    font-size: 14px;
+    padding: 0 5px;
+    color: #3b82f6;
+}
+
+.btn-editar:hover {
+    color: #2563eb;
 }
 
 input[type="checkbox"] {
