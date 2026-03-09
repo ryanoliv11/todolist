@@ -1,0 +1,3 @@
+RewriteEngine On
+RewriteCond %{REQUEST_URI} !^/list/public/
+RewriteRule ^(.*)$ /list/public/$1 [L]

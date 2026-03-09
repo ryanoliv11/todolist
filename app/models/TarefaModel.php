@@ -16,7 +16,7 @@ class TarefaModel
 
     public function listar()
     {
-        $stmt = $this->conexao->query("SELECT * FROM tarefas");
+        $stmt = $this->conexao->query("SELECT * FROM tarefas ORDER BY concluida ASC, criada_em DESC");
         return $stmt->fetchAll(PDO::FETCH_ASSOC);
     }
 

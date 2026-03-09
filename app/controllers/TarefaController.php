@@ -17,7 +17,7 @@ class TarefaController
     public function listar()
     {
         $tarefas = $this->model->listar();
-        require 'app/views/tarefas/index.php';
+        require '../app/views/tarefas/index.php';
     }
 
     public function adicionar()

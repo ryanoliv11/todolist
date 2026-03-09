@@ -46,7 +46,7 @@ li {
     list-style: none;
 }
 
-li.concluida {
+li.concluida span {
     text-decoration: line-through;
     color: #aaa;
 }
@@ -82,4 +82,8 @@ input[type="checkbox"]:checked {
     background-size: 12px;
     background-repeat: no-repeat;
     background-position: center;
+}
+
+li.concluida a {
+    text-decoration: none;
 }

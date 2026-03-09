@@ -5,7 +5,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Document</title>
-    <link rel="stylesheet" href="/list/style.css">
+    <link rel="stylesheet" href="/list/public/style.css">
 </head>
 
 <body>
@@ -21,7 +21,7 @@
                 <input type="checkbox"
                     <?php if ($tarefa['concluida']) echo 'checked'; ?>
                     onclick="window.location='index.php?action=concluir&id=<?php echo $tarefa['id']; ?>'">
-                <?php echo $tarefa['descricao']; ?>
+                <span><?php echo $tarefa['descricao']; ?></span>
                 <button class="btn-editar" onclick="document.getElementById('editar-<?php echo $tarefa['id']; ?>').style.display='block'">editar</button> <a href="index.php?action=deletar&id=<?php echo $tarefa['id']; ?>">✖</a>
 
                 <form id="editar-<?php echo $tarefa['id']; ?>" style="display:none" action="index.php?action=atualizar&id=<?php echo $tarefa['id']; ?>" method="POST">
