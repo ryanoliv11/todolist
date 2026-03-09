@@ -1,12 +1,13 @@
 <?php
 $host = "localhost";
-$usuario = "root";
-$senha = "";     
 $banco = "todo_db";
+$usuario = "root";
+$senha = "";
 
-$conexao = mysqli_connect($host, $usuario, $senha, $banco);
-
-if (!$conexao) {
-    die("Erro na conexão: " . mysqli_connect_error());
+try {
+    $conexao = new PDO("mysql:host=$host;dbname=$banco", $usuario, $senha);
+    $conexao->setAttribute(PDO::ATTR_ERRMODE, PDO::ERRMODE_EXCEPTION);
+} catch (PDOException $e) {
+    die("Erro na conexão: " . $e->getMessage());
 }
 ?>

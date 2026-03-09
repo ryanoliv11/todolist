@@ -2,6 +2,9 @@
 
 namespace App\Models;
 
+use PDO;
+
+
 class TarefaModel
 {
     private $conexao;
@@ -13,32 +16,28 @@ class TarefaModel
 
     public function listar()
     {
-        $resultado = mysqli_query($this->conexao, "SELECT * FROM tarefas");
-        return mysqli_fetch_all($resultado, MYSQLI_ASSOC);
+        $stmt = $this->conexao->query("SELECT * FROM tarefas");
+        return $stmt->fetchAll(PDO::FETCH_ASSOC);
     }
 
     public function adicionar($descricao)
     {
-        $stmt = mysqli_prepare($this->conexao, "INSERT INTO tarefas (descricao) VALUES (?)");
-        mysqli_stmt_bind_param($stmt, "s", $descricao);
-        mysqli_stmt_execute($stmt);
+        $stmt = $this->conexao->prepare("INSERT INTO tarefas (descricao) VALUES (?)");
+        $stmt->execute([$descricao]);
     }
     public function concluir($id)
     {
-        $stmt = mysqli_prepare($this->conexao, "UPDATE tarefas SET concluida = !concluida WHERE id = ?");
-        mysqli_stmt_bind_param($stmt, "i", $id);
-        mysqli_stmt_execute($stmt);
+        $stmt = $this->conexao->prepare("UPDATE tarefas SET concluida = !concluida WHERE id = ?");
+        $stmt->execute([$id]);
     }
     public function deletar($id)
     {
-        $stmt = mysqli_prepare($this->conexao, "DELETE FROM tarefas WHERE id = ?");
-        mysqli_stmt_bind_param($stmt, "i", $id);
-        mysqli_stmt_execute($stmt);
+        $stmt = $this->conexao->prepare("DELETE FROM tarefas WHERE id = ?");
+        $stmt->execute([$id]);
     }
     public function atualizar($id, $descricao)
     {
-        $stmt = mysqli_prepare($this->conexao, "UPDATE tarefas SET descricao = ? WHERE id = ?");
-        mysqli_stmt_bind_param($stmt, "si", $descricao, $id);
-        mysqli_stmt_execute($stmt);
+        $stmt = $this->conexao->prepare("UPDATE tarefas SET descricao = ? WHERE id = ?");
+        $stmt->execute([$descricao, $id]);
     }
 }
